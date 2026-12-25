@@ -3652,7 +3652,7 @@ const JOB_DEF = {   // 직종별 기본 산정기준
   etc:  {days:k=>({hospital:26,retail:30.4,training:30.4}[k]||22), wage:10320, kit:20000}
 };
 /* ===== 계산 엔진 (DOM 없음) ===== */
-const APP_VERSION = 'v1.29';
+const APP_VERSION = 'v1.30';
 const WK = 365/7/12;
 const LEVELS = ['대','중','소','세부'];
 const PER = {d:'매일',w:'매주',m:'매월',q:'분기',y:'매년'};
@@ -4442,12 +4442,12 @@ function detailBuilder(E, R, o){
         ['부족 인력 (명)', o.need!=null ? o.need : 0,'hr'],['부족 인력 반영', o.addText || '해당 없음']]);
     const notes = ['배분 방법: 견적 금액 구성(직접노무비·간접노무비·경비·일반관리비·이윤)을 항목별로 업무시간 비중에 따라 원 단위로 나누고, 업무별 월 배분액 = 다섯 항목의 합입니다.',
       '모든 합계는 견적서 월 합계(I31)·계약기간 총액(I34)과 원 단위까지 같으며, 아래 검증 행의 차이가 0이면 일치합니다.']
-      .concat(o.notes||[]).concat(['Produced by RatRae Choi – October 21, 2026 · Workload-Based Cost and Labor Estimation Method v1.29']);
+      .concat(o.notes||[]).concat(['Produced by RatRae Choi – October 21, 2026 · Workload-Based Cost and Labor Estimation Method v1.30']);
     const costXml = QD.costSheet(book, D, {quoteSheet:book.N.quote, title:`업무별 비용 배분 (${o.modeShort})`, no:M.no, date:M.date, sub:`${M.client} · ${M.svc} · 단위: 원, VAT 별도`, summary, rows, notes});
     const wlXml = QD.workloadSheet(book, D, {quoteSheet:book.N.quote, title:`${M.client} ${M.svc} 업무량 산출내역 (Workload)`, location:`${M.client}${M.addr?' · '+M.addr:''}`, no:M.no, date:M.date, rows,
       notes:['Work scope = 업무별 연간 업무시간을 평일·주말·공휴일 및 주간(06~22시)·야간(22~06시)으로 나눈 값입니다. 24시간 상주는 야간 8시간, 이름에 ‘야간’이 있는 업무는 전부 야간으로 봅니다.',
         'Amount = 업무별 노무비(직접+간접) 연간 배분액을 같은 비율로 나눈 금액이며, 경비·일반관리비·이윤을 더한 도급비 합계는 견적서 계약기간 총액과 같습니다.',
-        'Produced by RatRae Choi – October 21, 2026 · Workload-Based Cost and Labor Estimation Method v1.29']}, cal);
+        'Produced by RatRae Choi – October 21, 2026 · Workload-Based Cost and Labor Estimation Method v1.30']}, cal);
     return [{name:book.N.cost, xml:costXml}, {name:book.N.work, xml:wlXml}];
   };
 }
